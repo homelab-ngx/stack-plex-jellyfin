@@ -20,6 +20,11 @@ under podman inside the stack. The stack installs under the name `players`.
 5. Open `https://watchstate.<your domain>` and add both servers by their
    routes.
 
+Plex apps find Plex on the LAN by GDM, and DLNA players find Plex's DLNA
+server by SSDP, through the host's discovery relay. Turn DLNA on in Plex's
+settings for the second. Jellyfin's own LAN discovery is not relayed: its
+apps connect to `https://jellyfin.<your domain>`.
+
 For hardware transcoding, turn it on in each server's transcoder settings.
 Set the transcode folders to `/run/plex-transcode` and
 `/run/jellyfin-transcode`.

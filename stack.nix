@@ -3,9 +3,11 @@
 # Plex and Jellyfin, which show the same libraries, and WatchState, which
 # keeps what you watched in step between them. Plex clients on the LAN also
 # connect straight to port 32400 on the homelab host, which forwards it here
-# (the manifest's port grant). The homelab daemon's host module gives the
-# media group the libraries' gid, gives the stack the host's GPU drivers and
-# opens the ports.
+# (the manifest's port grant). They find Plex by GDM, and DLNA players by
+# SSDP, through the host's relay (the discovery grants); Plex's DLNA server
+# answers on 32469. The homelab daemon's host module gives the media group
+# the libraries' gid, gives the stack the host's GPU drivers and opens the
+# ports.
 {
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "plexmediaserver" ];
 

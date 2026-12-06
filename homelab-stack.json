@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 12,
   "name": "players",
   "nixpkgs": "nixos-unstable",
   "icon": "plex",
@@ -10,7 +10,11 @@
   ],
   "gpu": true,
   "containers": true,
-  "ports": [{ "port": 32400, "from": ["lan"] }],
+  "ports": [
+    { "port": 32400, "from": ["lan"] },
+    { "port": 32469, "from": ["lan"] }
+  ],
+  "discovery": [{ "protocol": "gdm" }, { "protocol": "ssdp" }],
   "variables": [
     {
       "name": "MEDIA_DIR",
