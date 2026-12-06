@@ -42,6 +42,9 @@ You approve each of these before the stack starts.
 - Storage: the folder in `MEDIA_DIR`, at `/pool/media` in the stack, read-write.
 - GPU: the render devices of the host, `/dev/dri`.
 - Port: 32400/tcp on the host to port 32400 in the stack, from the LAN of the host.
+- Port: 32469/tcp on the host to port 32469 in the stack, from the LAN of the host.
+- Discovery: Plex GDM searches between the LAN of the host and the stack.
+- Discovery: SSDP (DLNA, UPnP) searches and announcements between the LAN of the host and the stack.
 - Containers: Podman runs in the stack.
 
 ## Variables
@@ -84,7 +87,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `jellyfin.service` is active.
 - `podman-watchstate.service` is active.
 
-Manifest version 9, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 12, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
