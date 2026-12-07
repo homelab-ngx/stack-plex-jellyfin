@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "name": "players",
   "nixpkgs": "nixos-unstable",
   "icon": "plex",
@@ -69,8 +69,8 @@
     "units": ["plex.service", "jellyfin.service", "podman-watchstate.service"]
   },
   "services": [
-    { "unit": "plex.service", "icon": "plex" },
-    { "unit": "jellyfin.service", "icon": "jellyfin" },
+    { "unit": "plex.service", "icon": "plex", "package": "config.services.plex.package" },
+    { "unit": "jellyfin.service", "icon": "jellyfin", "package": "config.services.jellyfin.package" },
     { "unit": "podman-watchstate.service", "icon": "icons/watchstate.png" }
   ]
 }
