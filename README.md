@@ -87,7 +87,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `jellyfin.service` is active.
 - `podman-watchstate.service` is active.
 
-Manifest version 12, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 13, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
