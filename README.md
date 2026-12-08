@@ -3,10 +3,34 @@
 [Plex](https://www.plex.tv) and [Jellyfin](https://jellyfin.org), two media
 servers for the same libraries, as a stack for [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 [WatchState](https://github.com/arabcoders/watchstate) keeps what you
-watched the same in both.
+watched the same in both, and [Tautulli](https://tautulli.com) monitors Plex
+Media Server.
 
-Plex and Jellyfin are built from nixpkgs. WatchState runs from its image
-under podman inside the stack. The stack installs under the name `players`.
+Plex, Jellyfin and Tautulli are built from nixpkgs. WatchState runs from its
+image under podman inside the stack. The stack installs under the name
+`players`.
+
+## Tautulli
+
+Tautulli monitors Plex Media Server and keeps its play history and
+statistics in SQLite under `/var/lib/tautulli`.
+
+On first start Tautulli creates a setup login with username `tautulli` and a
+random password, and writes it to `tautulli.service`'s logs. Read it from
+Logs on the stack's page or `homelab services logs <stack>-tautulli`. Sign
+in at `https://tautulli.<your domain>` and finish the wizard to set your own
+username and password and link your Plex account.
+
+Plex runs in the same stack, so enter `localhost` and port `32400` in the
+wizard or under Settings > Plex Media Server.
+
+Before each start the stack sets Tautulli's address and port to `0.0.0.0`
+and `8181`, and turns Enable HTTP Proxy on so Caddy's forwarded headers
+work. A change to those settings in Settings > Web Interface is undone at
+the next start. Every other setting stays as you set it.
+
+Tautulli supports its own username and password and Plex account sign-in. It
+has no OIDC sign-in, so the stack has no variables for one.
 
 ## Getting started
 
@@ -19,6 +43,9 @@ under podman inside the stack. The stack installs under the name `players`.
    sign in, and add libraries under `/pool/media`.
 5. Open `https://watchstate.<your domain>` and add both servers by their
    routes.
+6. Read Tautulli's first-run password from `tautulli.service`'s logs, open
+   `https://tautulli.<your domain>`, and connect it to Plex at `localhost`
+   port `32400`.
 
 Plex apps find Plex on the LAN by GDM, and DLNA players find Plex's DLNA
 server by SSDP, through the host's discovery relay. Turn DLNA on in Plex's

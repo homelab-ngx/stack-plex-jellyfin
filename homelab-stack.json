@@ -2,7 +2,7 @@
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
   "version": "1.1",
   "name": "players",
-  "description": "Plex and Jellyfin media servers with WatchState play-state sync.",
+  "description": "Plex and Jellyfin media servers, WatchState play-state sync and Tautulli Plex monitoring.",
   "nixpkgs": "nixos-unstable",
   "icon": "plex",
   "services": [
@@ -26,13 +26,21 @@
       "description": "Self-hosted tool that syncs play state across Plex, Jellyfin and Emby.",
       "upstream": "https://github.com/arabcoders/watchstate",
       "icon": "icons/watchstate.png"
+    },
+    {
+      "unit": "tautulli.service",
+      "label": "Tautulli",
+      "description": "A Python based monitoring and tracking tool for Plex Media Server.",
+      "upstream": "https://tautulli.com",
+      "package": "config.services.tautulli.package"
     }
   ],
   "grants": {
     "routes": [
       { "host": "plex", "port": 32400 },
       { "host": "jellyfin", "port": 8096 },
-      { "host": "watchstate", "port": 8088 }
+      { "host": "watchstate", "port": 8088 },
+      { "host": "tautulli", "port": 8181 }
     ],
     "ports": [
       { "port": 32400, "from": ["lan"] },
@@ -53,6 +61,7 @@
     }
   ],
   "backup": {
+    "prepare": "tautulli-dump.service",
     "folders": [
       {
         "label": "Plex settings",
@@ -88,6 +97,18 @@
           { "pattern": "/cache/**", "reason": "WatchState's cache. It fills again." },
           { "pattern": "/logs/**", "reason": "Log files." },
           { "pattern": "/profiler/**", "reason": "Diagnostic files." }
+        ]
+      },
+      { "label": "Tautulli database copy", "path": "/var/backup/tautulli" },
+      {
+        "label": "Tautulli settings",
+        "path": "/var/lib/tautulli",
+        "exclude": [
+          { "pattern": "/tautulli.db*", "reason": "The live database. The database copy covers it." },
+          { "pattern": "/backups/**", "reason": "Tautulli's own backups. The database copy covers them." },
+          { "pattern": "/cache/**", "reason": "Cached artwork and images. Tautulli downloads them again." },
+          { "pattern": "/logs/**", "reason": "Log files." },
+          { "pattern": "/tautulli.pid", "reason": "The running process ID." }
         ]
       }
     ]
