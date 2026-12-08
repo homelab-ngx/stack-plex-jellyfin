@@ -121,7 +121,6 @@ The stack recommends these folders. None is backed up until you add it to a back
   - Without `/backups/**`. Tautulli's own backups. The database copy covers them.
   - Without `/cache/**`. Cached artwork and images. Tautulli downloads them again.
   - Without `/logs/**`. Log files.
-  - Without `/tautulli.pid`. The running process ID.
 
 A backup run starts `tautulli-dump.service` in the stack and waits for it before it copies.
 
