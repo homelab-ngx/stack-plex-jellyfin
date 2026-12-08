@@ -59,13 +59,14 @@ Set the transcode folders to `/run/plex-transcode` and
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
-Plex and Jellyfin media servers with WatchState play-state sync.
+Plex and Jellyfin media servers, WatchState play-state sync and Tautulli Plex monitoring.
 
 ## Services
 
 - [Plex](https://www.plex.tv) (`plex.service`): Media server for streaming personal movies, TV shows and music.
 - [Jellyfin](https://jellyfin.org) (`jellyfin.service`): Free software media server for streaming personal movies, TV shows and music.
 - [WatchState](https://github.com/arabcoders/watchstate) (`podman-watchstate.service`): Self-hosted tool that syncs play state across Plex, Jellyfin and Emby.
+- [Tautulli](https://tautulli.com) (`tautulli.service`): A Python based monitoring and tracking tool for Plex Media Server.
 
 ## Grants
 
@@ -74,6 +75,7 @@ You approve each of these before the stack starts.
 - Route: `plex.<your domain>` to port 32400 in the stack.
 - Route: `jellyfin.<your domain>` to port 8096 in the stack.
 - Route: `watchstate.<your domain>` to port 8088 in the stack.
+- Route: `tautulli.<your domain>` to port 8181 in the stack.
 - Storage: the folder in `MEDIA_DIR`, at `/pool/media` in the stack, read-write.
 - GPU: the render devices of the host, `/dev/dri`.
 - Port: 32400/tcp on the host to port 32400 in the stack, from the LAN of the host.
@@ -113,6 +115,15 @@ The stack recommends these folders. None is backed up until you add it to a back
   - Without `/cache/**`. WatchState's cache. It fills again.
   - Without `/logs/**`. Log files.
   - Without `/profiler/**`. Diagnostic files.
+- Tautulli database copy: `/var/backup/tautulli` in the stack.
+- Tautulli settings: `/var/lib/tautulli` in the stack.
+  - Without `/tautulli.db*`. The live database. The database copy covers it.
+  - Without `/backups/**`. Tautulli's own backups. The database copy covers them.
+  - Without `/cache/**`. Cached artwork and images. Tautulli downloads them again.
+  - Without `/logs/**`. Log files.
+  - Without `/tautulli.pid`. The running process ID.
+
+A backup run starts `tautulli-dump.service` in the stack and waits for it before it copies.
 
 ## Health
 
@@ -121,6 +132,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `plex.service` is active.
 - `jellyfin.service` is active.
 - `podman-watchstate.service` is active.
+- `tautulli.service` is active.
 
 Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
