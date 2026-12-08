@@ -1,13 +1,32 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "players",
+  "description": "Plex and Jellyfin media servers with WatchState play-state sync.",
   "nixpkgs": "nixos-unstable",
   "icon": "plex",
   "services": [
-    { "unit": "plex.service", "package": "config.services.plex.package" },
-    { "unit": "jellyfin.service", "package": "config.services.jellyfin.package" },
-    { "unit": "podman-watchstate.service", "icon": "icons/watchstate.png" }
+    {
+      "unit": "plex.service",
+      "label": "Plex",
+      "description": "Media server for streaming personal movies, TV shows and music.",
+      "upstream": "https://www.plex.tv",
+      "package": "config.services.plex.package"
+    },
+    {
+      "unit": "jellyfin.service",
+      "label": "Jellyfin",
+      "description": "Free software media server for streaming personal movies, TV shows and music.",
+      "upstream": "https://jellyfin.org",
+      "package": "config.services.jellyfin.package"
+    },
+    {
+      "unit": "podman-watchstate.service",
+      "label": "WatchState",
+      "description": "Self-hosted tool that syncs play state across Plex, Jellyfin and Emby.",
+      "upstream": "https://github.com/arabcoders/watchstate",
+      "icon": "icons/watchstate.png"
+    }
   ],
   "grants": {
     "routes": [
