@@ -30,7 +30,10 @@ let
 
     new = not os.path.exists(path)
     conf = ConfigObj(path, encoding="utf-8", default_encoding="utf-8")
-    general = conf.setdefault("General", {})
+    # Tautulli treats a config file missing any of these four sections as cut short.
+    for section in ("General", "Advanced", "PMS", "Monitoring"):
+        conf.setdefault(section, {})
+    general = conf["General"]
 
     if new and domain:
         general["http_base_url"] = "https://tautulli." + domain

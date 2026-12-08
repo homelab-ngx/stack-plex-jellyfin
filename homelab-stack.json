@@ -107,8 +107,7 @@
           { "pattern": "/tautulli.db*", "reason": "The live database. The database copy covers it." },
           { "pattern": "/backups/**", "reason": "Tautulli's own backups. The database copy covers them." },
           { "pattern": "/cache/**", "reason": "Cached artwork and images. Tautulli downloads them again." },
-          { "pattern": "/logs/**", "reason": "Log files." },
-          { "pattern": "/tautulli.pid", "reason": "The running process ID." }
+          { "pattern": "/logs/**", "reason": "Log files." }
         ]
       }
     ]
