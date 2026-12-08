@@ -32,6 +32,14 @@ Set the transcode folders to `/run/plex-transcode` and
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Plex and Jellyfin media servers with WatchState play-state sync.
+
+## Services
+
+- [Plex](https://www.plex.tv) (`plex.service`): Media server for streaming personal movies, TV shows and music.
+- [Jellyfin](https://jellyfin.org) (`jellyfin.service`): Free software media server for streaming personal movies, TV shows and music.
+- [WatchState](https://github.com/arabcoders/watchstate) (`podman-watchstate.service`): Self-hosted tool that syncs play state across Plex, Jellyfin and Emby.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -87,7 +95,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `jellyfin.service` is active.
 - `podman-watchstate.service` is active.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
