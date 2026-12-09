@@ -66,8 +66,7 @@
   virtualisation.podman.enable = true;
   virtualisation.oci-containers.backend = "podman";
   virtualisation.oci-containers.containers.watchstate = {
-    # v1.10.12-amd64
-    image = "ghcr.io/arabcoders/watchstate@sha256:4f3ff8be24177121a8b2809c9f5e5aaac09e8d415b1812e98feffe8b48c93c93";
+    image = "ghcr.io/arabcoders/watchstate:v1.10.12@sha256:4f3ff8be24177121a8b2809c9f5e5aaac09e8d415b1812e98feffe8b48c93c93";
     ports = [ "8088:8080" ];
     volumes = [ "/var/lib/watchstate:/config" ];
     environment = {
