@@ -76,7 +76,13 @@ in
   };
 
   systemd.services.tautulli = {
-    after = [ "network-online.target" ];
+    # Stopped at the same time as Plex, Tautulli waited about 10 seconds
+    # to close its websocket to a server already shutting down. Ordered
+    # after Plex, it stops first, while Plex still answers.
+    after = [
+      "network-online.target"
+      "plex.service"
+    ];
     wants = [ "network-online.target" ];
     serviceConfig.ExecStartPre = [
       "+${pkgs.writeShellScript "tautulli-prepare" ''
