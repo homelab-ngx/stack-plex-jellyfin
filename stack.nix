@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 # Plex and Jellyfin, which show the same libraries, and WatchState, which
 # keeps what you watched in step between them. Plex clients on the LAN also
@@ -15,6 +15,41 @@
 
   services.plex.enable = true;
   users.users.plex.extraGroups = [ "media" ];
+
+  # Plex Media Server runs inside bubblewrap, which is the unit's main
+  # process and was started with --die-with-parent. systemd's stop signal
+  # reached bubblewrap as well, which died of it and took the server down
+  # with SIGKILL before it had stopped its DLNA server or closed its
+  # database. The DLNA server ignores SIGQUIT and SIGTERM, so a stop waited
+  # out the 90-second timeout. Ask the server alone to quit, wait for it,
+  # then end any helper it left running: SIGTERM, and SIGKILL 5 seconds on.
+  systemd.services.plex.serviceConfig.ExecStop = pkgs.writeShellScript "plex-stop" ''
+    PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.procps ]}
+    server=$(pgrep -P "$MAINPID" -x 'Plex Media Serv') || exit 0
+    kill -QUIT "$server"
+    for _ in $(seq 600); do
+      kill -0 "$MAINPID" 2>/dev/null || break
+      sleep 0.1
+    done
+    read -r cgroup </proc/self/cgroup
+    procs=/sys/fs/cgroup''${cgroup#0::}/cgroup.procs
+    leftover() {
+      left=()
+      while read -r pid; do
+        [ "$pid" = $$ ] || left+=("$pid")
+      done <"$procs"
+      [ ''${#left[@]} -gt 0 ]
+    }
+    for signal in TERM KILL; do
+      leftover || exit 0
+      echo "Sending SIG$signal to what Plex left running: ''${left[*]}"
+      kill -"$signal" "''${left[@]}" 2>/dev/null
+      for _ in $(seq 50); do
+        leftover || exit 0
+        sleep 0.1
+      done
+    done
+  '';
 
   services.jellyfin.enable = true;
   users.users.jellyfin.extraGroups = [ "media" ];
