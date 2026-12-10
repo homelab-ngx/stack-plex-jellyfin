@@ -54,10 +54,15 @@
   services.jellyfin.enable = true;
   users.users.jellyfin.extraGroups = [ "media" ];
 
-  # Fast transcode folders, for Plex's and Jellyfin's transcoder settings.
+  # Transcode folders, for Plex's and Jellyfin's transcoder settings, in
+  # the manifest's scratch folder: RAM when the host can spare it, else
+  # disk, and empty at every start. The /run paths are the folders these
+  # settings named before; they lead to the new ones.
   systemd.tmpfiles.rules = [
-    "d /run/plex-transcode     0755 plex     media -"
-    "d /run/jellyfin-transcode 0755 jellyfin media -"
+    "d /var/cache/transcode/plex     0755 plex     media -"
+    "d /var/cache/transcode/jellyfin 0755 jellyfin media -"
+    "L+ /run/plex-transcode     - - - - /var/cache/transcode/plex"
+    "L+ /run/jellyfin-transcode - - - - /var/cache/transcode/jellyfin"
     "d /var/lib/watchstate     0755 1000     1000  -"
   ];
 

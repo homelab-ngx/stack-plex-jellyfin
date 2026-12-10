@@ -53,8 +53,12 @@ settings for the second. Jellyfin's own LAN discovery is not relayed: its
 apps connect to `https://jellyfin.<your domain>`.
 
 For hardware transcoding, turn it on in each server's transcoder settings.
-Set the transcode folders to `/run/plex-transcode` and
-`/run/jellyfin-transcode`.
+Set the transcode folders to `/var/cache/transcode/plex` and
+`/var/cache/transcode/jellyfin`. That folder is the stack's scratch: the
+host puts it in RAM when it has RAM to spare, with up to 8 GiB, and on
+disk otherwise. It is empty after every restart and never backed up.
+Servers set up with `/run/plex-transcode` and `/run/jellyfin-transcode`
+keep working: those paths lead to the new folders.
 
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
@@ -133,7 +137,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `podman-watchstate.service` is active.
 - `tautulli.service` is active.
 
-Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.3, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
