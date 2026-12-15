@@ -22,11 +22,17 @@ let
     from configobj import ConfigObj
 
     path = sys.argv[1]
-    try:
-        with open("/run/secrets/HOMELAB_DOMAIN") as f:
-            domain = f.read().strip()
-    except FileNotFoundError:
-        domain = ""
+    def secret(name):
+        try:
+            with open("/run/secrets/" + name) as f:
+                return f.read().strip()
+        except FileNotFoundError:
+            return ""
+
+    url = secret("HOMELAB_URL_TAUTULLI")
+    if not url:
+        domain = secret("HOMELAB_DOMAIN")
+        url = "https://tautulli." + domain if domain else ""
 
     new = not os.path.exists(path)
     conf = ConfigObj(path, encoding="utf-8", default_encoding="utf-8")
@@ -35,8 +41,8 @@ let
         conf.setdefault(section, {})
     general = conf["General"]
 
-    if new and domain:
-        general["http_base_url"] = "https://tautulli." + domain
+    if new and url:
+        general["http_base_url"] = url
 
     general["http_host"] = "0.0.0.0"
     general["http_port"] = "${toString port}"
