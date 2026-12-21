@@ -65,12 +65,17 @@ apps connect to `https://jellyfin.<your domain>`.
 For hardware transcoding, turn it on in each server's transcoder settings.
 In Jellyfin choose Video Acceleration API (VAAPI) and the device
 `/dev/dri/renderD128`. The stack has the VAAPI drivers for AMD GPUs and for
-Intel GPUs from Broadwell (2014) on. It does not have Intel's Quick Sync
+Intel GPUs from Broadwell (2014) on, and Intel's OpenCL drivers, which
+Jellyfin needs to convert HLG. It does not have Intel's Quick Sync
 (QSV) runtime, and Jellyfin fails to convert with QSV selected.
 Set the transcode folders to `/var/cache/transcode/plex` and
 `/var/cache/transcode/jellyfin`. That folder is the stack's scratch: the
 host puts it in RAM when it has RAM to spare, with up to 8 GiB, and on
 disk otherwise. It is empty after every restart and never backed up.
+In RAM it can be too small for films with a high bitrate: Jellyfin then
+stops with "No space left on device" in its FFmpeg log. In that case add a
+folder on a disk to the stack, writable for the stack's media group, and
+name it in the transcoder settings instead.
 Servers set up with `/run/plex-transcode` and `/run/jellyfin-transcode`
 keep working: those paths lead to the new folders.
 

@@ -51,10 +51,20 @@
   '';
 
   # The drivers Jellyfin's ffmpeg opens for VAAPI: Mesa for AMD, and Intel's
-  # for Broadwell and later. Plex downloads its own.
+  # for Broadwell and later. It converts some HDR, such as HLG, with OpenCL,
+  # for which Intel has one driver up to 11th generation graphics and one
+  # after. Both name their file intel-neo.icd, so the older one gets another
+  # name. Plex downloads its own drivers.
   hardware.graphics = {
     enable = true;
-    extraPackages = [ pkgs.intel-media-driver ];
+    extraPackages = [
+      pkgs.intel-media-driver
+      pkgs.intel-compute-runtime
+      (pkgs.runCommand "intel-opencl-legacy1" { } ''
+        install -Dm644 ${pkgs.intel-compute-runtime-legacy1}/etc/OpenCL/vendors/intel-neo.icd \
+          $out/etc/OpenCL/vendors/intel-neo-legacy1.icd
+      '')
+    ];
   };
 
   services.jellyfin.enable = true;
