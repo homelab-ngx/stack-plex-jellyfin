@@ -90,7 +90,7 @@ You approve each of these before the stack starts.
 - Route: `jellyfin.<your domain>` to port 8096 in the stack.
 - Route: `watchstate.<your domain>` to port 8088 in the stack.
 - Route: `tautulli.<your domain>` to port 8181 in the stack.
-- Storage: the folder in `MEDIA_DIR`, at `/pool/media` in the stack, read-write.
+- Storage: the directory in `MEDIA_DIR`, at `/pool/media` in the stack, read-write.
 - GPU: the render devices of the host, `/dev/dri`.
 - Port: 32400/tcp on the host to port 32400 in the stack, from the LAN of the host.
 - Port: 32469/tcp on the host to port 32469 in the stack, from the LAN of the host.
@@ -103,10 +103,11 @@ You approve each of these before the stack starts.
 | Name | Kind | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `MEDIA_DIR` | path | yes |  | The media libraries Plex and Jellyfin show. Its group becomes the stack's media group, which both read as. |
+| `JELLYFIN_INTERNET_ONLY` | env | no |  | Set to yes when people outside your network can reach Jellyfin. Jellyfin then cannot open connections to the host or to private addresses. |
 
 ## Backup
 
-The stack recommends these folders. None is backed up until you add it to a backup.
+The stack recommends these directories. None is backed up until you add it to a backup.
 
 - Plex settings: `/var/lib/plex` in the stack.
   - Without `/Plex Media Server/Metadata/**`. Posters and descriptions. Plex downloads them again.
