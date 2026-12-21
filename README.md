@@ -63,6 +63,10 @@ settings for the second. Jellyfin's own LAN discovery is not relayed: its
 apps connect to `https://jellyfin.<your domain>`.
 
 For hardware transcoding, turn it on in each server's transcoder settings.
+In Jellyfin choose Video Acceleration API (VAAPI) and the device
+`/dev/dri/renderD128`. The stack has the VAAPI drivers for AMD GPUs and for
+Intel GPUs from Broadwell (2014) on. It does not have Intel's Quick Sync
+(QSV) runtime, and Jellyfin fails to convert with QSV selected.
 Set the transcode folders to `/var/cache/transcode/plex` and
 `/var/cache/transcode/jellyfin`. That folder is the stack's scratch: the
 host puts it in RAM when it has RAM to spare, with up to 8 GiB, and on

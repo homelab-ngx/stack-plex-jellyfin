@@ -6,8 +6,7 @@
 # (the manifest's port grant). They find Plex by GDM, and DLNA players by
 # SSDP, through the host's relay (the discovery grants); Plex's DLNA server
 # answers on 32469. The homelab daemon's host module gives the media group
-# the libraries' gid, gives the stack the host's GPU drivers and opens the
-# ports.
+# the libraries' gid and opens the ports.
 {
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "plexmediaserver" ];
 
@@ -50,6 +49,13 @@
       done
     done
   '';
+
+  # The drivers Jellyfin's ffmpeg opens for VAAPI: Mesa for AMD, and Intel's
+  # for Broadwell and later. Plex downloads its own.
+  hardware.graphics = {
+    enable = true;
+    extraPackages = [ pkgs.intel-media-driver ];
+  };
 
   services.jellyfin.enable = true;
   users.users.jellyfin.extraGroups = [ "media" ];
