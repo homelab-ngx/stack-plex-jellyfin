@@ -58,6 +58,11 @@
       "mount": "/pool/media",
       "group": "media",
       "description": "The media libraries Plex and Jellyfin show. Its group becomes the stack's media group, which both read as."
+    },
+    {
+      "name": "JELLYFIN_INTERNET_ONLY",
+      "kind": "env",
+      "description": "Set to yes when people outside your network can reach Jellyfin. Jellyfin then cannot open connections to the host or to private addresses."
     }
   ],
   "scratch": [{ "path": "/var/cache/transcode", "min_mb": 1024, "max_mb": 8192 }],

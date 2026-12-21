@@ -32,6 +32,16 @@ the next start. Every other setting stays as you set it.
 Tautulli supports its own username and password and Plex account sign-in. It
 has no OIDC sign-in, so the stack has no variables for one.
 
+## Jellyfin on the internet
+
+A stack can open port 443 on the host, so an attacker who takes over Jellyfin
+could try the host's other routes. Set `JELLYFIN_INTERNET_ONLY` to `yes` and
+restart `jellyfin.service` to stop that. Jellyfin then answers its clients and
+can open connections to public addresses and inside the stack only. It cannot
+reach a tuner on your LAN or a sign-in server behind the host's proxy.
+
+The variable does not apply to Plex, WatchState and Tautulli.
+
 ## Getting started
 
 1. Add the stack: `homelab stacks add github:homelab-ngx/stack-plex-jellyfin`,

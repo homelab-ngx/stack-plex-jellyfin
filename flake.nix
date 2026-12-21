@@ -7,6 +7,7 @@
     nixosModules.default = {
       imports = [
         ./stack.nix
+        ./jellyfin-internet-only.nix
         ./tautulli.nix
       ];
     };
